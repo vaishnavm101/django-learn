@@ -10,7 +10,6 @@ class Student(models.Model):
         return self.name
 
 
-
 class Post(models.Model):
     title = models.CharField(max_length=150)
     body = models.TextField()

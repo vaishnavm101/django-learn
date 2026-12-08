@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>All Posts</title>
-</head>
-<body>
-    <h1>All the posts are below:</h1>
-    <h2>{{ posts }} </h2>
-</body>
-</html>
+<h1>All the posts</h1>
+<a href="{% url 'post_create' %}">Add new post</a> <br><br>
+
+<hr>
+
+{% for post in posts %}
+<a href="{% url 'post_detail' post.id %}">{{ post.title }}</a> <br> <br>
+{% endfor %}

@@ -3,6 +3,7 @@
 <h1>Welcome to our Blogging Application!!</h1>
 <hr>
 <h2>You can read latest & the greatest python blogs!</h2>
-<a href="posts">Click here to view latest blog posts!</a>
-<!-- <a href="/contact">Goto Contact page</a> -->
-{% endblock %} 
+<a href="{% url 'all_posts' %}">Click here to view latest blog posts!</a>
+
+
+{% endblock %}

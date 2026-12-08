@@ -16,15 +16,27 @@ from app1.models import Student, Post
 
 def home_view(request):
     print("Request came to home view...")
-    students = Student.objects.all()
-    print(f"All students: {students}") 
     return render(request, "home.html")
 
 
 
 def posts_view(request):
-    posts = Post.objects.all() # posts will be of type Query Set
+    allPosts = Post.objects.all()
     data = {
-        "posts": posts
+        "posts": allPosts
     }
     return render(request, "posts.html", data)
+
+
+def post_detail_view(request, id):
+    print(f"Post ID: {id}")
+    post = Post.objects.get(id=id)
+    data = {
+        "post": post
+    }
+    return render(request, "post_detail.html", data)
+
+
+
+def post_create_view(request):
+    return render(request, "post-create.html")

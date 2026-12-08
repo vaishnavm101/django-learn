@@ -22,5 +22,7 @@ from app1 import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("", views.home_view),
-    path("posts", views.posts_view)
+    path("posts", views.posts_view, name="all_posts"),
+    path("post/details/<int:id>", views.post_detail_view, name="post_detail"),
+    path("posts/create", views.post_create_view, name="post_create")
 ]

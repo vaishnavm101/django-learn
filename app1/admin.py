@@ -13,5 +13,5 @@ class StudentAdmin(admin.ModelAdmin):
 
 @admin.register(Post)
 class PostAdmin(admin.ModelAdmin):
-    list_display = ("title", "created_at", "updated_at")
+    list_display = ("title", "created_at", "updated_at", "id")
     search_fields = ("title", "body")
