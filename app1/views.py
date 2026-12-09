@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from app1.models import Student, Post
 
@@ -39,4 +39,28 @@ def post_detail_view(request, id):
 
 
 def post_create_view(request):
+    if request.method == "POST":
+        title = request.POST.get("title")
+        body = request.POST.get("body")
+        print(f"Title: {title} Body: {body}")
+
+        Post.objects.create(title=title, body=body)
+        return redirect("all_posts")
+
     return render(request, "post-create.html")
+
+
+
+def post_update_view(request, id):
+    # post = Post.objects.get(id=id)
+    post = get_object_or_404(Post, id=id)
+    data = {
+        "post": post
+    }
+    if request.method == "POST":
+        title = request.POST.get("title")
+        body = request.POST.get("body")
+        post.title = title
+        post.body = body
+        post.save()
+    return render(request, "post-update.html", data)

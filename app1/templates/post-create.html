@@ -1,9 +1,13 @@
 <h1>Add a new post</h1>
 
 <form method="post">
-{% csrf_token %}
-Enter the post title: <input type="text"> <br>
-Enter the post body:  <textarea name="body"></textarea><br>
 
-<input type="submit" value="Add Post">
+{% csrf_token %}
+Enter the Post's title: <input type="text" name="title" placeholder="Title"/> <br> <br>
+
+Enter the Post's body: <textarea name="body" placeholder="Body"></textarea> <br> <br>
+
+<input type="submit" value="Add Post" />
+
 </form>
+

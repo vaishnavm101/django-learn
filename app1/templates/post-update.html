@@ -1,0 +1,7 @@
+<h1>Update the Post</h1>
+<form method="post">
+    {% csrf_token %}
+    Enter Title : <input type="text" name="title" value="{{ post.title }}"> <br><br>
+    Enter Body : <textarea name="body">{{ post.body }}</textarea>
+    <input type="submit" value="Update Post">
+</form>
