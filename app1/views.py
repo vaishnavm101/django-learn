@@ -1,5 +1,6 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
+from django.contrib.auth.models import User
 from app1.models import Student, Post
 
 # Create your views here.
@@ -63,4 +64,32 @@ def post_update_view(request, id):
         post.title = title
         post.body = body
         post.save()
+        return redirect("all_posts")
     return render(request, "post-update.html", data)
+
+
+def post_delete_view(request, id):
+    post = get_object_or_404(Post, id=id)
+    post.delete()
+    print("Post is delete!")
+    return redirect("all_posts")
+
+
+
+def register_view(request):
+    if request.method == "POST":
+        # Now we have to create new user's account
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        # User.objects.create(username=username, email=email, password=password)
+
+        user = User(username=username, email=email)
+        user.set_password(password)
+        user.save()
+        return redirect("all_posts")
+        print(f"Username: {username} Email: : {email} Password: {password}")
+    return render(request, "register.html")
+
+def login_view(request):
+    return render(request, "login.html")
