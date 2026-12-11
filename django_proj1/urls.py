@@ -21,12 +21,21 @@ from app1 import views
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("", views.home_view),
+    path("", views.home_view, name="home_view"),
     path("posts", views.posts_view, name="all_posts"),
     path("post/details/<int:id>", views.post_detail_view, name="post_detail"),
     path("posts/create", views.post_create_view, name="post_create"),
     path("post/update/<int:id>", views.post_update_view, name="post_update"),
     path("post/delete/<int:id>", views.post_delete_view, name="post_delete"),
     path("register", views.register_view, name="register"),
-    path("login", views.login_view, name="login")
+    path("login", views.login_view, name="login"),
+    path("logout", views.logout_view, name="logout")
 ]
+
+
+
+
+# In views if I write something like this:
+
+
+#  return redirect("post_create")

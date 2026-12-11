@@ -1,1 +1,10 @@
 <h1>Login Page</h1>
+<form method="post">
+    {% csrf_token %}
+    Enter your Username : <input type="text" name="username" placeholder="Username" /> <br> <br>
+    Enter your Password: <input type="password" name="password" placeholder="Password" /><br> <br>
+    <input type="submit" value="Login">
+</form>
+{% if message %}
+<h4>{{ message }}</h4>
+{% endif %}

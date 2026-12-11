@@ -1,12 +1,12 @@
 
-<h1>{{ post.title }}</h1>
+<h1>Post Title : {{ post.title }}</h1>
 
-<h3>{{ post.body }}</h3>
+<h3>Post Body: {{ post.body }}</h3>
 
 <h5>Created At: {{ post.created_at }}</h5>
 
 <hr>
 
-<a href="{% url 'post_update' post.id %}">Update Post</a> <br> <br>
+<a href="/post/update/{{post.id}}">Update Post</a> <br> <br>
 
 <a href="/post/delete/{{post.id}}">Delete Post</a>

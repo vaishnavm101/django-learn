@@ -1,6 +1,7 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.http import HttpResponse
 from django.contrib.auth.models import User
+from django.contrib.auth import authenticate, login, logout
 from app1.models import Student, Post
 
 # Create your views here.
@@ -31,7 +32,8 @@ def posts_view(request):
 
 def post_detail_view(request, id):
     print(f"Post ID: {id}")
-    post = Post.objects.get(id=id)
+    # post = Post.objects.get(id=id)
+    post = get_object_or_404(Post, id=id)
     data = {
         "post": post
     }
@@ -53,8 +55,8 @@ def post_create_view(request):
 
 
 def post_update_view(request, id):
-    # post = Post.objects.get(id=id)
-    post = get_object_or_404(Post, id=id)
+    post = Post.objects.get(id=id)
+    # post = get_object_or_404(Post, id=id)
     data = {
         "post": post
     }
@@ -90,6 +92,28 @@ def register_view(request):
         return redirect("all_posts")
         print(f"Username: {username} Email: : {email} Password: {password}")
     return render(request, "register.html")
+    
+    
 
 def login_view(request):
-    return render(request, "login.html")
+    data = {}
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+        print(f"username: {username} password: {password}")
+        user = authenticate(request, username=username, password=password)
+        if user:
+            print("Authentication was successfull!")
+            login(request, user)
+            return redirect("home_view")
+        else:
+            print("Failure in authentication!!!!")
+            data["message"] = "Invalid username/password" 
+    return render(request, "login.html", data)
+
+
+
+def logout_view(request):
+    logout(request)
+    return redirect("home_view")
+
