@@ -1,7 +1,30 @@
-<h1>Update the Post</h1>
-<form method="post">
-    {% csrf_token %}
-    Enter Title : <input type="text" name="title" value="{{ post.title }}"> <br><br>
-    Enter Body : <textarea name="body">{{ post.body }}</textarea>
-    <input type="submit" value="Update Post">
-</form>
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4">Update Post</h1>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="title" class="form-label">Post Title</label>
+                        <input type="text" id="title" name="title" value="{{ post.title }}" class="form-control" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="body" class="form-label">Post Body</label>
+                        <textarea id="body" name="body" rows="6" class="form-control" required>{{ post.body }}</textarea>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">Update Post</button>
+                        <a href="{% url 'post_detail' post.id %}" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,8 +1,9 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.http import HttpResponse
+from django.http import HttpResponse, HttpResponseForbidden
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from app1.models import Student, Post
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
 
@@ -40,23 +41,25 @@ def post_detail_view(request, id):
     return render(request, "post_detail.html", data)
 
 
-
+@login_required
 def post_create_view(request):
     if request.method == "POST":
         title = request.POST.get("title")
         body = request.POST.get("body")
         print(f"Title: {title} Body: {body}")
 
-        Post.objects.create(title=title, body=body)
+        Post.objects.create(title=title, body=body, author=request.user)
         return redirect("all_posts")
 
     return render(request, "post-create.html")
 
 
-
+@login_required
 def post_update_view(request, id):
     post = Post.objects.get(id=id)
     # post = get_object_or_404(Post, id=id)
+    if post.author != request.user:
+        return HttpResponseForbidden("You are not allowed to edit this post.")
     data = {
         "post": post
     }
@@ -69,9 +72,11 @@ def post_update_view(request, id):
         return redirect("all_posts")
     return render(request, "post-update.html", data)
 
-
+@login_required
 def post_delete_view(request, id):
     post = get_object_or_404(Post, id=id)
+    if post.author != request.user:
+        return HttpResponseForbidden("You are not allowed to delete this post.")
     post.delete()
     print("Post is delete!")
     return redirect("all_posts")

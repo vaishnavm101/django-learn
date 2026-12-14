@@ -1,8 +1,24 @@
-<h1>All the posts</h1>
-<a href="{% url 'post_create' %}">Add new post</a> <br><br>
+{% extends "base.html" %}
+{% block content %}
 
-<hr>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">All Posts</h1>
+    <a href="{% url 'post_create' %}" class="btn btn-primary">+ Add New Post</a>
+</div>
 
-{% for post in posts %}
-<a href="{% url 'post_detail' post.id %}">{{ post.title }}</a> <br> <br>
-{% endfor %}
+{% if posts %}
+    <div class="list-group shadow-sm">
+        {% for post in posts %}
+            <a href="{% url 'post_detail' post.id %}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center py-3">
+                <span class="fw-semibold">{{ post.title }}</span>
+                <span class="badge bg-secondary rounded-pill">Read &rarr;</span>
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No posts yet. Click <strong>Add New Post</strong> to create the first one!
+    </div>
+{% endif %}
+
+{% endblock %}

@@ -1,12 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
 
-<h1>Post Title : {{ post.title }}</h1>
+<div class="mb-3">
+    <a href="{% url 'all_posts' %}" class="btn btn-sm btn-outline-secondary">&larr; Back to All Posts</a>
+</div>
 
-<h3>Post Body: {{ post.body }}</h3>
+<article class="card shadow-sm border-0">
+    <div class="card-body p-4">
+        <h1 class="card-title h2 mb-2">{{ post.title }}</h1>
+        <p class="text-muted small mb-4">Created at: {{ post.created_at }}</p>
+        <p class="text-muted small mb-4">Author: {{ post.author }}</p>
 
-<h5>Created At: {{ post.created_at }}</h5>
+        <div class="card-text fs-5 mb-4">
+            {{ post.body|linebreaks }}
+        </div>
 
-<hr>
+        <hr>
 
-<a href="/post/update/{{post.id}}">Update Post</a> <br> <br>
+        {% if request.user == post.author %}
+        <div class="d-flex gap-2">
+            <a href="/post/update/{{ post.id }}" class="btn btn-outline-primary">Update Post</a>
+            <a href="/post/delete/{{ post.id }}" class="btn btn-outline-danger">Delete Post</a>
+        </div>
+        {% else %}
+         <div class="alert alert-warning" role="alert">
+            Please Login to Update or Delete the post
+        </div>
+        {% endif  %}
+    </div>
+</article>
 
-<a href="/post/delete/{{post.id}}">Delete Post</a>
+{% endblock %}

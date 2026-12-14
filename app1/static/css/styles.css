@@ -1,5 +1,17 @@
-h1{
+.heading-text{
     color: red;
-    background-color: cadetblue;
-    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    background-color: aquamarine;
+    text-align: center;
+}
+.sub-heading-text{
+    color: purple;
+    background-color: yellow;
+    text-align: end;
+}
+
+#testingButton{
+    color: white;
+    background-color: grey;
+    border-radius: 20px;
+    padding: 10px;
 }

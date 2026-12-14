@@ -1,9 +1,35 @@
-<h1>Registration Form</h1>
+{% extends "base.html" %}
+{% block content %}
 
-<form method="post">
-    {% csrf_token %}
-    Enter Username : <input type="text" name="username" placeholder="Username" /> <br><br>
-    Enter Email : <input type="email" name="email" placeholder="Email" /> <br> <br>
-    Enter Password: <input type="password" name="password" placeholder="Password" /> <br> <br>
-    <input type="submit" value="Register">
-</form>
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">Registration Form</h1>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="username" class="form-label">Username</label>
+                        <input type="text" id="username" name="username" class="form-control" placeholder="Choose a username" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email</label>
+                        <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" required>
+                    </div>
+                    <div class="mb-4">
+                        <label for="password" class="form-label">Password</label>
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                </form>
+
+                <p class="text-center text-muted small mt-3 mb-0">
+                    Already have an account? <a href="/login">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
