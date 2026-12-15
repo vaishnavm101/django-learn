@@ -5,6 +5,12 @@ from django.contrib.auth import authenticate, login, logout
 from app1.models import Student, Post
 from django.contrib.auth.decorators import login_required
 
+from django.views.generic import ListView, DetailView, CreateView
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.urls import reverse_lazy
+
+
+
 # Create your views here.
 
 # def home_view(request):
@@ -18,7 +24,6 @@ from django.contrib.auth.decorators import login_required
 
 
 def home_view(request):
-    print("Request came to home view...")
     return render(request, "home.html")
 
 
@@ -31,6 +36,12 @@ def posts_view(request):
     return render(request, "posts.html", data)
 
 
+class PostListView(ListView):
+    model = Post
+    template_name = "posts.html"
+    context_object_name = "posts"
+
+
 def post_detail_view(request, id):
     print(f"Post ID: {id}")
     # post = Post.objects.get(id=id)
@@ -39,6 +50,13 @@ def post_detail_view(request, id):
         "post": post
     }
     return render(request, "post_detail.html", data)
+
+
+class PostDetailView(DetailView):
+    model = Post
+    template_name = "post_detail.html"
+    context_object_name = "post"
+    pk_url_kwarg = "id"
 
 
 @login_required
@@ -52,6 +70,19 @@ def post_create_view(request):
         return redirect("all_posts")
 
     return render(request, "post-create.html")
+
+
+class PostCreateView(LoginRequiredMixin, CreateView):
+    model = Post
+    fields = ["title", "body"]
+    template_name = "post-create.html"
+    success_url = reverse_lazy("all_posts")
+
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+    
+
 
 
 @login_required
@@ -121,4 +152,6 @@ def login_view(request):
 def logout_view(request):
     logout(request)
     return redirect("home_view")
+
+
 
