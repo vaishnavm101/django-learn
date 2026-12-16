@@ -64,7 +64,7 @@ def post_create_view(request):
     if request.method == "POST":
         title = request.POST.get("title")
         body = request.POST.get("body")
-        print(f"Title: {title} Body: {body}")
+        # print(f"Title: {title} Body: {body}")
 
         Post.objects.create(title=title, body=body, author=request.user)
         return redirect("all_posts")
@@ -125,6 +125,9 @@ def register_view(request):
         user = User(username=username, email=email)
         user.set_password(password)
         user.save()
+
+        # user = User.objects.create_user(username=username, password=password, email=email)
+
         return redirect("all_posts")
         print(f"Username: {username} Email: : {email} Password: {password}")
     return render(request, "register.html")
@@ -136,10 +139,8 @@ def login_view(request):
     if request.method == "POST":
         username = request.POST.get("username")
         password = request.POST.get("password")
-        print(f"username: {username} password: {password}")
         user = authenticate(request, username=username, password=password)
         if user:
-            print("Authentication was successfull!")
             login(request, user)
             return redirect("home_view")
         else:
